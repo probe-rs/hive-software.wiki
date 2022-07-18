@@ -28,3 +28,4 @@ A handy overview over all crates in the hive-software workspace is shown in the 
 
 ## Test principle
 To understand how the software works it is important to understand how a Hive test is actually performed:
+![Test principle](./assets/test_principle.jpg)
