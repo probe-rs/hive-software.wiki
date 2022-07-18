@@ -43,3 +43,4 @@ Originally the compiling of the runner was implemented in the monitor which runs
 
 If the build process already fails no request is sent and the build failure is reported back to the user containing the exact issue. Otherwise the CLI initiates the test request as following:
 
+![Test request cycle](./assets/test_request_cycle.jpg)
