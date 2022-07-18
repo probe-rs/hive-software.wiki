@@ -24,8 +24,22 @@ The monitor and runner have a special relationship as the monitor executes the r
 The Hive CLI allows probe-rs developers and GitHub runners to run tests on Hive testracks. It is not only a simple http client which issues requests to the monitor on the testrack but also contains more complex functionality as it builds the runner binary using the local probe-rs testcandidate and its tests provided by the developer.
 
 A handy overview over all crates in the hive-software workspace is shown in the image below:
+
 ![Software overview](https://raw.githubusercontent.com/probe-rs/hive-software/master/assets/software_overview.jpg)
 
 ## Test principle
 To understand how the software works it is important to understand how a Hive test is actually performed:
+
 ![Test principle](./assets/test_principle.jpg)
+
+As a first step a testprogram is flashed onto the target. It ensures that each tested target is in the same consistent state before the test functions are executed. The testprogram does not need to have specific functionality but it can be used to enhance the testing capabilities. By introducing specific constants in the testprogram it is also possible to test any probe-rs read operations against it, as it is assumed that the testprogram was flashed correctly. It also allows to easily test things like breaking and halting the core.
+
+After this initialization step the probe is connected to the target and the computer. Now one can execute some test logic while using the probe-rs testcandidate to access the target. 
+
+## Implementation of the test flow
+A test request is generally issued by using the Hive CLI application. Although it is also possible for other applications to issue test request if they can implement the required functionality. Before the Hive CLI sends any requests to the testrack it first creates a workspace and copies the probe-rs testcandidate source as well as the runner source code into it. It then uses Cross to cross compile the runner binary with the specific probe-rs testcandidate to the architecture of the Raspberry Pi 4b which runs on the testrack. 
+
+Originally the compiling of the runner was implemented in the monitor which runs on the testrack. However, it turned out that compiling the runner binary on the rpi required a significant amount of time ranging from 5-15min depending on if the cargo cache was already existing or not. As most developers should have access to faster hardware when running the CLI it made sense to move the build step from the server side to the client side. This also simplifies the monitor logic quite a lot while only marginally increasing the complexity of the Hive CLI.
+
+If the build process already fails no request is sent and the build failure is reported back to the user containing the exact issue. Otherwise the CLI initiates the test request as following:
+
