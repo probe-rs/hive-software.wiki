@@ -48,3 +48,21 @@ If the build process already fails no request is sent and the build failure is r
 As can be seen in the image above the monitor receives the initial test request with the runner binary and generates a WS-ticket to it. The WS-ticket is a base64 encoded random sequence of bytes which is used to secure the websocket endpoint of the monitor as we only want people who issued a valid test request to be able to open a websocket connection. It also acts as a way to identify the associated cached test request once a websocket is opened with a ticket.
 
 The generated WS-ticket is then returned in the response to the client. Now the client needs to open a websocket on the monitor by using the provided WS-ticket within a certain timeframe (WS-tickets currently expire after 30s). If the monitor receives a valid WS-ticket on a websocket upgrade request it moves the associated cached task into the valid task queue where it awaits execution. The websocket is now used to push real-time status messages on the test run as well as ultimately the test results back to the client (in our case the Hive CLI). Once the results have been sent both parties close the websocket and the test request is fulfilled.
+
+### Test run
+Of course, a lot more happens between opening and closing the websocket. Once the websocket has been opened, the associated test request is now considered valid and moved into the execution queue. This queue and request caches are managed in the monitor by the internal task manager. Alongside the task manager is the task runner. The task runner receives tasks from the task manager and executes them. Once the task runner receives our test request it starts with its initialization routine to prepare various subparts of the software for test execution:
+- Reinitialize hardware (If configuration data in DB changed)
+
+   Includes rebuilding and linking of the active testprogram and reflashing of the testprogram onto all targets
+- Rebuild and Link the active Testprogram and reflash testprogram onto targets (If testprogram changed and hardware was not reinitialized)
+
+By now the hardware is ready for testing. Until now the monitor had full control over the debug probes. Before launching the runner to perform the tests the monitor needs to drop the probe handles to unlock the USB. After unlocking the runner binary provided by the test request is launched by the monitor. Both the monitor and runner first establish a connection via an IPC socket. From now on the runner takes over.
+
+As with the monitor the runner first needs to perform certain initialization steps. It needs to know the current hardware configuration such as which probe is connected to which testchannel and where each target is connected. It requests all that information over IPC from the monitor. Once it received the required information it initializes the hardware based on the data from the monitor. It also checks whether the data makes sense compared to what it actually detects on the hardware. In case any discrepancy is detected the runner fails as this indicates that the hardware was changed by the user or there was some other hardware error which prevented proper detection.
+
+If all goes well the runner starts the testing threads. One for each testchannel which has a debug probe connected. Now the probe-rs testcandidate has full control over the debug probes. All the runner now does is to collect all the Hive testfunctions which it was built with and sort them by the order specified by the user. After that it connects each testchannel with a debug probe to each available target. On each of those connections it goes through the testfunctions in order and executes them. It then collects the result of each of those function calls (For example whether it panicked or not) and buffers them in a global buffer.
+
+Once all test threads have tested every available target to probe combination, the runner sends the buffered test results back to the monitor and terminates. The monitor sends the received test results back to the client over the websocket connection which is then closed.
+
+Before completing the test task the monitor reinitializes the hardware and takes over the control over the debug probes again to be ready for the next test task.
+
