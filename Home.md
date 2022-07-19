@@ -44,3 +44,7 @@ Originally the compiling of the runner was implemented in the monitor which runs
 If the build process already fails no request is sent and the build failure is reported back to the user containing the exact issue. Otherwise the CLI initiates the test request as following:
 
 ![Test request cycle](./assets/test_request_cycle.jpg)
+
+As can be seen in the image above the monitor receives the initial test request with the runner binary and generates a WS-ticket to it. The WS-ticket is a base64 encoded random sequence of bytes which is used to secure the websocket endpoint of the monitor as we only want people who issued a valid test request to be able to open a websocket connection. It also acts as a way to identify the associated cached test request once a websocket is opened with a ticket.
+
+The generated WS-ticket is then returned in the response to the client. Now the client needs to open a websocket on the monitor by using the provided WS-ticket within a certain timeframe (WS-tickets currently expire after 30s). If the monitor receives a valid WS-ticket on a websocket upgrade request it moves the associated cached task into the valid task queue where it awaits execution. The websocket is now used to push real-time status messages on the test run as well as ultimately the test results back to the client (in our case the Hive CLI). Once the results have been sent both parties close the websocket and the test request is fulfilled.
