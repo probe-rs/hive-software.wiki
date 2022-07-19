@@ -66,3 +66,11 @@ Once all test threads have tested every available target to probe combination, t
 
 Before completing the test task the monitor reinitializes the hardware and takes over the control over the debug probes again to be ready for the next test task.
 
+## Other functionality
+The monitor exposes the Hive backend UI which is a Vue webapp that allows authenticated users to manage the testrack configuration. As of now it allows the following operations:
+- Dashboard (Target and probe assignment, testrack status)
+- Testprograms (Creation, modification and activation as well as toolchain output status)
+- Users (User management, creation, modification and deletion)
+- Logs (View the last 100 log entries of the monitor and runner binaries)
+
+The webapp communicates with the monitor using a graphql API. The API is only accessible to authenticated users.
