@@ -9,3 +9,26 @@ Once the SD-Card is inserted boot the Raspberry Pi and login via SSH.
 
 # Installing the Hive testserver
 
+## Prerequisites
+There's some tools you need to have installed before being able to run the Hive testserver. First install python and pip to be able to execute the Hive install script:
+```sh
+sudo apt install python3 python3-pip
+```
+
+## Running the Hive installer
+The Hive installer is a small CLI program that modifies the basic settings of the Raspberry Pi to make it work with the Hive testserver.
+
+Download the cli script to your Raspberry Pi:
+```sh
+TODO
+```
+
+Install its dependencies:
+```sh
+pip3 install -r requirements.txt
+```
+
+Then run the script as superuser:
+```sh
+sudo python3 hive_rpi_setup.py
+```
