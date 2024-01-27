@@ -23,6 +23,11 @@ Download the cli script to your Raspberry Pi:
 TODO
 ```
 
+Setup a Python venv:
+```sh
+python3 -m venv hive-setup-venv && source hive-setup-venv/bin/activate
+```
+
 Install its dependencies:
 ```sh
 pip3 install -r requirements.txt
