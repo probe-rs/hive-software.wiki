@@ -33,7 +33,9 @@ Install its dependencies:
 pip3 install -r requirements.txt
 ```
 
-Then run the script as superuser:
+Then run the script as superuser in your venv:
 ```sh
-sudo python3 hive_rpi_setup.py
+sudo ./hive-setup-venv/bin/python3 hive_rpi_setup.py install
 ```
+
+The installer contains a wizard which will guide you through the setup process.
