@@ -28,7 +28,9 @@ sudo apt install gcc-arm-none-eabi
 
 **RSICV:**
 
-For RISCV targets the gcc riscv-none-elf toolchain is needed. You can either build the toolchain from source (see [here](https://github.com/riscv-collab/riscv-gnu-toolchain?tab=readme-ov-file#risc-v-gnu-compiler-toolchain) for details) or use a pre-built toolchain. A simple way to get a pre-built toolchain is to use xpack. Follow the instructions [here](https://xpack.github.io/dev-tools/riscv-none-elf-gcc/install/) to install the pre-built toolchain.
+For RISCV targets the gcc riscv-none-elf toolchain is needed. You can either build the toolchain from source (see [here](https://github.com/riscv-collab/riscv-gnu-toolchain?tab=readme-ov-file#risc-v-gnu-compiler-toolchain) for details) or use a pre-built toolchain. A simple way to get a pre-built toolchain is to use xpack. Follow the instructions [here](https://xpack.github.io/dev-tools/riscv-none-elf-gcc/install/) to install the pre-built toolchain using xpack.
+
+After installing the toolchains make sure that the binaries are accessible in the PATH so that the Hive testserver can call them.
 
 ## Running the Hive installer
 The Hive installer is a small CLI program that modifies the basic settings of the Raspberry Pi to make it work with the Hive testserver.
