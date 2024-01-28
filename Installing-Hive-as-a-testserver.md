@@ -66,6 +66,9 @@ sudo -u hive ./monitor init
 
 Follow the instructions and create the first admin user for the Hive testrack. This user has access to the testserver backend webapp and is able to create more Hive users for accessing the testserver.
 
+## Installing the SSL certificate and key file
+The Hive webserver running the backend UI and other services expects an SSL certificate in order to provide secure https connections. You need to store the SSL certificate files `cert.pem` (containing the certificate) and `key.pem` (containing the key to the certificate) in the data folder of the monitor binary under the following path: `data/webserver/cert/cert.pem` and `data/webserver/cert/key.pem`
+
 Now you can start the monitor the first time to check if everything works as expected:
 
 ```sh
