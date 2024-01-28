@@ -19,6 +19,7 @@ sudo apt install python3 python3-pip
 The Hive testserver needs the ARM and RSCV bare metal toolchains to be able to build the testprogram binaries.
 
 **ARM:**
+
 Download the ARM bare metal gcc toolchain (AArch32 bare-metal target (arm-none-eabi)) from the [ARM website](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) for the linux OS:
 
 ```sh
