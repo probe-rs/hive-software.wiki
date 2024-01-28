@@ -26,6 +26,9 @@ Download the ARM bare metal gcc toolchain (AArch32 bare-metal target (arm-none-e
 as
 ```
 
+**RSICV:**
+
+
 ## Running the Hive installer
 The Hive installer is a small CLI program that modifies the basic settings of the Raspberry Pi to make it work with the Hive testserver.
 
