@@ -20,10 +20,10 @@ The Hive testserver needs the ARM and RSCV bare metal toolchains to be able to b
 
 **ARM:**
 
-Download the ARM bare metal gcc toolchain (AArch32 bare-metal target (arm-none-eabi)) from the [ARM website](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) for the linux OS:
+Download the ARM bare metal gcc toolchain (AArch32 bare-metal target (arm-none-eabi)) from the [ARM website](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) for AArch64 Linux hosts to your Raspberry Pi and install it manually or use the distributed toolchain from the Raspberry Pi OS repository:
 
 ```sh
-as
+sudo apt install gcc-arm-none-eabi
 ```
 
 **RSICV:**
