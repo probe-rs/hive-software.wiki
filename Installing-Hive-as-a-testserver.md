@@ -39,3 +39,12 @@ sudo ./hive-setup-venv/bin/python3 hive_rpi_setup.py install
 ```
 
 The installer contains a wizard which will guide you through the setup process.
+
+## First start of the Hive monitor
+Once the installer has finished and the Raspberry Pi has rebooted, you can now manually start the monitor binary for the first time to register the first user. The installer has installed the monitor binary in the home directory of the new Hive system user. CD into that directory and execute the monitor binary in init mode. Make sure to execute the binary as the newly created hive user or as superuser:
+
+```sh
+sudo -u hive ./monitor init
+``` 
+
+Follow the instructions and create the first admin user for the Hive testrack. This user has access to the testserver backend webapp and is able to create more Hive users for accessing the testserver.
