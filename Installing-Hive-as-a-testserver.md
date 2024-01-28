@@ -15,6 +15,16 @@ There's some tools you need to have installed before being able to run the Hive 
 sudo apt install python3 python3-pip
 ```
 
+### Toolchains
+The Hive testserver needs the ARM and RSCV bare metal toolchains to be able to build the testprogram binaries.
+
+**ARM:**
+Download the ARM bare metal gcc toolchain (AArch32 bare-metal target (arm-none-eabi)) from the [ARM website](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) for the linux OS:
+
+```sh
+as
+```
+
 ## Running the Hive installer
 The Hive installer is a small CLI program that modifies the basic settings of the Raspberry Pi to make it work with the Hive testserver.
 
@@ -48,3 +58,9 @@ sudo -u hive ./monitor init
 ``` 
 
 Follow the instructions and create the first admin user for the Hive testrack. This user has access to the testserver backend webapp and is able to create more Hive users for accessing the testserver.
+
+Now you can start the monitor the first time to check if everything works as expected:
+
+```sh
+sudo -u hive ./monitor standalone
+```
